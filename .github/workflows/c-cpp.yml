@@ -185,8 +185,12 @@ jobs:
     - uses: ./.github/actions/setup-fss
 
     - name: hide system Catch2 v3
+      # Remove whichever package owns the .pc file: catch2 itself on Ubuntu
+      # 24.04, but libcatch2-dev on 26.04, where catch2 is only a transitional
+      # package and removing it leaves the .pc file behind.
       run: |
-        sudo apt-get remove -y catch2
+        pc="$(pkg-config --variable=pcfiledir catch2-with-main)/catch2-with-main.pc"
+        sudo apt-get remove -y "$(dpkg -S "$pc" | cut -d: -f1)"
         if pkg-config --exists catch2-with-main; then
           echo "::error::catch2-with-main is still visible to pkg-config; ./configure would take the v3 branch and this job would not exercise the fallback."
           exit 1
