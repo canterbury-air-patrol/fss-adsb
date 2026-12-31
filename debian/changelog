@@ -1,3 +1,11 @@
+fss-adsb (1.1.1) unstable; urgency=medium
+
+  * Require flight-safety-system >= 1.4.0, enforced by both configure.ac and
+    the packaging. 1.4.0 moved all four libraries .so.4 -> .so.5, so 1.1.0
+    cannot start once they are upgraded and has to be rebuilt.
+
+ -- Scott Parlane <sjp@canterburyairpatrol.org>  Fri, 01 Jan 2027 11:34:57 +1300
+
 fss-adsb (1.1.0) unstable; urgency=medium
 
   * dump1090: fix the altitude clamp on 32-bit targets. UINT32_MAX does not

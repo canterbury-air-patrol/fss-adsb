@@ -9,11 +9,10 @@
  * correct for the report timestamp, which crosses hosts, but wrong for a
  * duration, since a backward NTP step extends a pending deadline and a
  * forward step collapses it. flight-safety-system does expose a MonotonicClock
- * (IClock in fss.hpp), and as of FSS_MIN_VERSION 1.3.0 it is available here,
- * but it is a virtual interface whose point is being swappable for a fake in
- * tests. Nothing in this program injects a clock -- every call site calls
- * monotonic_ms() directly -- so adopting it would buy a vtable and a
- * shared_ptr per user, not testability. */
+ * (IClock in fss.hpp), but it is a virtual interface whose point is being
+ * swappable for a fake in tests. Nothing in this program injects a clock --
+ * every call site calls monotonic_ms() directly -- so adopting it would buy a
+ * vtable and a shared_ptr per user, not testability. */
 namespace adsb_time {
 
 /* Milliseconds since an unspecified starting point (CLOCK_MONOTONIC). Only
